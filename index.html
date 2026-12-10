@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://icatgamer.github.io/HubNGL">
+<title>NGLand Hub | مرجع رسمی دانلود و سایت‌ها</title>
+<style>
+:root{--bg:#070b16;--panel:rgba(19,27,46,.72);--solid:#131b2e;--green:#10b981;--green2:#059669;--purple:#a78bfa;--pink:#f472b6;--text:#f3f4f6;--muted:#9ca3af;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+#bg-canvas{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora span{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(120px);opacity:.28;animation:float 14s ease-in-out infinite alternate}
+.aurora span:nth-child(1){background:#10b981;top:-15vw;right:-10vw}
+.aurora span:nth-child(2){background:#7c3aed;top:20vh;left:-15vw;animation-delay:-4s}
+.aurora span:nth-child(3){background:#ec4899;bottom:-20vw;right:20vw;opacity:.18;animation-delay:-8s}
+@keyframes float{to{transform:translate(40px,60px) scale(1.15)}}
+.grid-overlay{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,black,transparent 80%);pointer-events:none}
+header{position:sticky;top:12px;z-index:50;width:min(1120px,92%);margin:12px auto 0;background:rgba(11,15,25,.78);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:#fff;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),#0ea5e9 60%,var(--purple));display:grid;place-items:center}
+.logo-mark svg{width:22px;height:22px;fill:#fff}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid transparent}
+nav a:hover,nav a.active{color:#fff;border-color:var(--border);background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:700 14px Tahoma,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:.2s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-green{background:linear-gradient(120deg,#10b981,#059669);color:#fff;box-shadow:0 8px 24px rgba(16,185,129,.35)}
+.btn-green:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--green);color:#34d399}
+main{position:relative;z-index:1;width:min(1120px,92%);margin:0 auto;padding:28px 0 40px}
+.hero{margin-top:22px;background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:26px;padding:clamp(24px,5vw,52px);text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 50% 0%,rgba(16,185,129,.18),transparent 70%);pointer-events:none}
+.badge-top{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;font-size:12px;font-weight:800;padding:7px 14px;border-radius:100px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(26px,5vw,44px);margin:16px 0 10px;line-height:1.4}
+.hero h1 span{background:linear-gradient(90deg,#34d399,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px;line-height:2;max-width:640px;margin:0 auto}
+.ip-box{margin:20px auto 0;display:inline-flex;align-items:center;gap:10px;background:#0b1222;border:1px dashed rgba(16,185,129,.5);padding:10px 8px 10px 10px;border-radius:14px;direction:ltr}
+.ip-box code{color:#34d399;font-weight:800;font-size:14px;padding:0 8px}
+.ip-box button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:700 12px Tahoma;cursor:pointer}
+.hero-actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hub-link{display:inline-block;margin-top:14px;font-size:12px;color:var(--muted);direction:ltr}
+.hub-link a{color:#34d399;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stat{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:16px;padding:16px}
+.stat b{font-size:22px;display:block}
+.stat small{color:var(--muted);font-size:12px}
+.section{margin-top:34px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-right:4px solid var(--green);padding-right:12px}
+.section-head h2{margin:0;font-size:19px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:right;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(16,185,129,.6)}
+.card-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.card-icon svg{width:26px;height:26px;fill:#fff}
+.icon-green{background:linear-gradient(135deg,#10b981,#0d9488)}
+.icon-purple{background:linear-gradient(135deg,#a78bfa,#ec4899)}
+.icon-blue{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.9;min-height:48px}
+.card-meta{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tag{font-size:11px;background:rgba(255,255,255,.07);border:1px solid var(--border);padding:5px 10px;border-radius:100px;color:#d1d5db}
+.tag.live{color:#6ee7b7;border-color:rgba(16,185,129,.4)}
+.card-link{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.trailer{background:linear-gradient(145deg,#0d1a2b,#1a1030);border:1px solid rgba(167,139,250,.25);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+.trailer-text{padding:clamp(20px,4vw,36px);text-align:right}
+.trailer-text h3{margin:0 0 10px;font-size:22px}
+.trailer-text p{color:#c4b5fd;font-size:13px;line-height:2}
+.feature-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.feature-list li{display:flex;gap:10px;align-items:center;font-size:13px;background:rgba(255,255,255,.05);border:1px solid var(--border);padding:10px 12px;border-radius:12px}
+.feature-list svg{width:18px;height:18px;fill:#34d399;flex-shrink:0}
+.trailer-visual{position:relative;min-height:320px;background:radial-gradient(circle at 50% 30%,#1e2a4a,#070b16 70%);display:grid;place-items:center;overflow:hidden;border-right:1px solid var(--border)}
+.mc-ground{position:absolute;bottom:-30px;width:140%;height:160px;background:linear-gradient(transparent,#10b98133),repeating-linear-gradient(90deg,rgba(16,185,129,.25) 0 2px,transparent 2px 40px);transform:perspective(400px) rotateX(62deg)}
+.cube{position:absolute;width:56px;height:56px;background:linear-gradient(145deg,#34d399,#065f46);box-shadow:inset -8px -8px 0 rgba(0,0,0,.3),0 18px 30px rgba(0,0,0,.5);animation:bob 3.2s ease-in-out infinite alternate}
+.cube.c1{top:34%;right:28%}.cube.c2{top:48%;left:26%;width:42px;height:42px;animation-delay:-1s;background:linear-gradient(145deg,#a78bfa,#5b21b6)}
+.cube.c3{top:28%;left:42%;width:28px;height:28px;animation-delay:-2s;background:linear-gradient(145deg,#fbbf24,#92400e)}
+@keyframes bob{to{transform:translateY(-18px)}}
+.play-wrap{position:relative;z-index:2;text-align:center}
+.play-btn{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;margin:0 auto 12px;cursor:pointer}
+.play-btn:hover{background:var(--green)}
+.play-btn svg{width:30px;height:30px;fill:#fff}
+.video-note{font-size:12px;color:#d1d5db;background:rgba(0,0,0,.5);padding:8px 14px;border-radius:100px;border:1px solid var(--border);display:inline-block}
+.music-strip{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.eq{display:flex;gap:5px;align-items:end;height:48px}
+.eq i{width:6px;border-radius:5px;background:linear-gradient(#f472b6,#a78bfa);height:14px}
+.playing-eq i{animation:wave .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.4s}.eq i:nth-child(4){animation-delay:-.1s}.eq i:nth-child(5){animation-delay:-.5s}
+@keyframes wave{to{height:44px}}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.dl-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.2));border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center}
+.dl-card h4{margin:12px 0 6px}
+.ver{display:inline-block;font-size:11px;background:#10b98122;color:#6ee7b7;border:1px solid #10b98155;padding:4px 10px;border-radius:100px;margin-bottom:8px}
+.steps{text-align:right;font-size:12px;color:var(--muted);line-height:2;background:rgba(0,0,0,.25);border-radius:14px;padding:14px 16px;margin-top:14px}
+.donate{background:radial-gradient(500px 240px at 50% 0%,rgba(244,114,182,.18),transparent),var(--panel);border:1px solid rgba(244,114,182,.3);border-radius:24px;padding:32px 22px;text-align:center}
+.heart-btn{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fb7185,#be123c);display:grid;place-items:center;margin:18px auto;border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(251,113,133,.6);animation:heart 1.8s infinite}
+.heart-btn:hover{transform:scale(1.06)}
+.heart-btn svg{width:44px;height:44px;fill:#fff}
+@keyframes heart{70%{box-shadow:0 0 0 22px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+.goal-wrap{position:relative;margin-top:18px;border-radius:16px;overflow:hidden;text-align:right}
+.goal-frame{width:100%;height:320px;border:1px solid var(--border);border-radius:16px;background:#0b1222;display:block}
+.goal-link-cover{position:absolute;inset:0;z-index:2;display:block;border-radius:16px}
+.goal-hint{font-size:11px;color:var(--muted);margin-top:8px}
+.support{display:grid;grid-template-columns:1fr 360px;gap:16px}
+.support-info{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px}
+.chat-preview{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--green);height:480px;display:flex;flex-direction:column}
+.chat-preview-head{background:var(--green);color:#fff;padding:14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.chat-preview iframe{flex:1;width:100%;border:0;background:#fff}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;padding:24px;line-height:2;border-top:1px solid var(--border);margin-top:30px;background:rgba(0,0,0,.35)}
+footer a{color:var(--green);text-decoration:none}
+#fab{position:fixed;bottom:20px;left:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0ea5e9);border:0;cursor:pointer;display:grid;place-items:center}
+#fab svg{width:26px;height:26px;fill:#fff}
+#chatbox{position:fixed;bottom:90px;left:20px;z-index:60;width:min(360px,92vw);height:520px;background:#fff;border-radius:18px;overflow:hidden;display:none;flex-direction:column;border:1px solid var(--green)}
+#chatbox.open{display:flex}
+#chatbox iframe{flex:1;border:0}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-box{width:min(720px,100%);background:#0f172a;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.modal-box video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.modal-head button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+@media(max-width:860px){.trailer{grid-template-columns:1fr}.support{grid-template-columns:1fr}nav{display:none}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grid-overlay"></div>
+<header>
+<a class="logo" href="https://icatgamer.github.io/HubNGL"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>NGLand Hub</a>
+<nav><a href="#sites" class="active">سایت‌ها</a><a href="#trailer">تریلر سرور</a><a href="#downloads">دانلود لانچر</a><a href="#donate">دونیت</a><a href="#support">پشتیبانی</a></nav>
+<a href="#downloads" class="btn btn-green"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>دانلود لانچر</a>
+</header>
+<main>
+<div class="hero">
+<div class="badge-top"><span class="pulse-dot"></span>مرجع رسمی NGLand • آنلاین</div>
+<h1>همه دنیای <span>NGLand</span> اینجاست</h1>
+<p>از اینجا به سایت اصلی سرور ماینکرفت و پخش‌کننده موج برو، لانچر مخصوص را دانلود کن و با دونیت از ما حمایت کن.</p>
+<div class="ip-box"><code>lan.9craft.ir:31747</code><button onclick="copyIP()">کپی آی‌پی</button></div>
+<div class="hero-actions">
+<a href="https://icatgamer.github.io/NG_Land.github.io" class="btn btn-green"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>ورود به سایت سرور</a>
+<a href="https://icatgamer.github.io/Stream_music" class="btn btn-ghost"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>پخش‌کننده موج</a>
+<a href="#trailer" class="btn btn-ghost"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>تماشای معرفی</a>
+</div>
+<div class="hub-link">Hub: <a href="https://icatgamer.github.io/HubNGL">https://icatgamer.github.io/HubNGL</a></div>
+<div class="stats"><div class="stat"><b id="p-online">...</b><small>پلیر آنلاین سرور</small></div><div class="stat"><b>2 + 1</b><small>سایت فعال + هاب دانلود</small></div><div class="stat"><b>v1.4</b><small>آخرین نسخه لانچر</small></div></div>
+</div>
+<div class="section" id="sites">
+<div class="section-head"><div><h2>سایت‌های ما</h2><p>با یک کلیک وارد هر بخش شو</p></div></div>
+<div class="cards">
+<div class="card"><div class="card-icon icon-green"><svg viewBox="0 0 24 24"><path d="M4 5h16v6H4zM4 13h16v6H4z"/></svg></div><h3>سایت اصلی سرور NGLand</h3><p>مشاهده پلیرهای آنلاین، گیم‌مودها، رنک‌ها، فروشگاه، تست پینگ و پشتیبانی آنلاین.</p><div class="card-meta"><span class="tag live">آنلاین</span><span class="tag">Survival • Bedwars • Skyblock</span></div><div class="card-link"><a href="https://icatgamer.github.io/NG_Land.github.io" class="btn btn-green">ورود به سایت</a><button class="btn btn-ghost" onclick="copyIP()">کپی آی‌پی</button></div></div>
+<div class="card"><div class="card-icon icon-purple"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div><h3>پخش‌کننده موج</h3><p>پخش زنده رادیوهای قدیمی، رپ، لوفای، بندری، شمالی و ملودی با امکان ضبط زنده.</p><div class="card-meta"><span class="tag live">8 ایستگاه</span><span class="tag">ضبط در مرورگر</span></div><div class="card-link"><a href="https://icatgamer.github.io/Stream_music" class="btn btn-green">ورود به موج</a><a href="#music-promo" class="btn btn-ghost">معرفی</a></div></div>
+<div class="card"><div class="card-icon icon-blue"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></div><h3>مرکز دانلود</h3><p>دانلود لانچر، آموزش نصب، لیست تغییرات و فایل‌های کمکی سرور. همیشه به‌روز.</p><div class="card-meta"><span class="tag">Windows</span><span class="tag">Android</span></div><div class="card-link"><a href="#downloads" class="btn btn-green">رفتن به دانلود</a></div></div>
+</div>
+</div>
+<div class="section" id="trailer">
+<div class="section-head"><div><h2>تبلیغ سرور • تریلر گرافیکی</h2><p>نمای ویژه برای جذب پلیر جدید</p></div></div>
+<div class="trailer"><div class="trailer-text"><h3>وارد NGLand شو</h3><p>سرور تخصصی ماینکرفت با ۵ گیم‌مود فعال، ایونت هفتگی، کلن‌وار و اقتصاد واقعی. نسخه 1.21.4 بدون لگ برای ایران.</p><ul class="feature-list"><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>آی‌پی ثابت و پینگ پایین برای ایران</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>رنک‌های VIP تا اسپانسر با کیت اختصاصی</li><li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>پشتیبانی آنلاین و گپ روبیکا</li></ul><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-green" onclick="openTrailer()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>پخش تریلر ویدیویی</button><a href="https://icatgamer.github.io/NG_Land.github.io" class="btn btn-ghost">ورود به سرور</a></div><p style="font-size:11px;color:#94a3b8;margin-top:12px">فایل ویدیو را با نام trailer.mp4 کنار همین فایل بگذار تا اینجا پخش شود.</p></div><div class="trailer-visual"><div class="mc-ground"></div><div class="cube c1"></div><div class="cube c2"></div><div class="cube c3"></div><div class="play-wrap"><button class="play-btn" onclick="openTrailer()" aria-label="پخش"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span class="video-note">تریلر رسمی NGLand</span></div></div></div>
+</div>
+<div class="section" id="music-promo">
+<div class="section-head"><div><h2>معرفی موج</h2><p>ساده، سبک و همیشه در دسترس</p></div><a href="https://icatgamer.github.io/Stream_music" class="btn btn-ghost">باز کردن پخش‌کننده</a></div>
+<div class="music-strip"><div class="eq playing-eq"><i></i><i></i><i></i><i></i><i></i></div><div style="flex:1;min-width:220px;text-align:right"><b>موج • پخش آنلاین شما</b><p style="margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.9">۸ ایستگاه از قدیمی تا رپ و لوفای. کافیست وارد شوی و دکمه پخش را بزنی.</p></div><a href="https://icatgamer.github.io/Stream_music" class="btn btn-green"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>شنیدن حالا</a></div>
+</div>
+<div class="section" id="downloads">
+<div class="section-head"><div><h2>دانلود لانچر NGLand</h2><p>مرجع دانلود فایل‌های ما</p></div><span class="tag live">نسخه 1.4</span></div>
+<div class="dl-grid"><div class="dl-card"><div class="card-icon icon-green" style="margin:0 auto"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 9v6l5-3z"/></svg></div><span class="ver">پیشنهاد اصلی • 86MB</span><h4>لانچر ویندوز</h4><p style="color:var(--muted);font-size:12px">ورود خودکار، انتخاب گیم‌مود، آپدیت خودکار</p><a href="downloads/ngland-launcher-windows.zip" class="btn btn-green" style="width:100%;justify-content:center;margin-top:12px"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>دانلود ویندوز</a></div><div class="dl-card"><div class="card-icon icon-purple" style="margin:0 auto"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2v2h-2z"/></svg></div><span class="ver">بتا • 42MB</span><h4>لانچر اندروید</h4><p style="color:var(--muted);font-size:12px">نسخه موبایل برای اتصال سریع</p><a href="downloads/ngland-launcher-android.apk" class="btn btn-green" style="width:100%;justify-content:center;margin-top:12px"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>دانلود اندروید</a></div><div class="dl-card"><div class="card-icon icon-blue" style="margin:0 auto"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6"/></svg></div><span class="ver">راهنما</span><h4>فایل‌ها و آموزش</h4><p style="color:var(--muted);font-size:12px">جاوا، ریسورس‌پک و آموزش نصب</p><a href="downloads/guide.pdf" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:12px">دانلود راهنما</a></div></div>
+<div class="steps"><b style="color:#fff">آموزش نصب در ۳ قدم:</b><br>۱. لانچر را دانلود و اجرا کن.<br>۲. آی‌پی <span dir="ltr" style="color:#34d399">lan.9craft.ir:31747</span> به صورت خودکار ثبت است، فقط نام کاربری بزن.<br>۳. گیم‌مود را انتخاب کن و وارد شو.</div>
+</div>
+<div class="section" id="donate">
+<div class="donate">
+<h2 style="margin:0">حمایت از سرور با قلب دونیت</h2>
+<p style="color:var(--muted);font-size:13px">قلب دونیت دقیقاً روی نوار مبلغ حمایت است. با زدن روی قلب یا روی نوار، وارد صفحه دارمت می‌شوی.</p>
+<button class="heart-btn" onclick="window.open('https://daramet.com/ngland_ir','_blank')" aria-label="دونیت"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-10-10C.5 7.5 3 4 6.5 4c2 0 3.7 1.2 4.5 2.6h2C13.8 5.2 15.5 4 17.5 4 21 4 23.5 7.5 22 11c-2 4.7-10 10-10 10z"/></svg></button>
+<div><a href="https://daramet.com/ngland_ir" target="_blank" class="btn btn-green">صفحه دونیت دارمت</a></div>
+<div class="goal-wrap"><a href="https://daramet.com/ngland_ir" target="_blank" class="goal-link-cover" aria-label="حمایت در دارمت"></a><iframe class="goal-frame" src="https://panel.daramet.com/overlays/goal?t=ffHs%2FRBN2vwu6MsGCcAygg%3D%3D" title="مبلغ دونیت سرور" loading="lazy"></iframe></div>
+<div class="goal-hint">این نوار مبلغ جمع‌شدهٔ دونیت را زنده نشان می‌دهد. برای حمایت، روی آن بزن.</div>
+</div>
+</div>
+<div class="section" id="support">
+<div class="section-head"><div><h2>پشتیبانی آنلاین</h2><p>همان چت سایت اصلی، اینجا هم در دسترس است</p></div></div>
+<div class="support"><div class="support-info"><h3 style="margin-top:0">سریع پیام بده</h3><p style="color:var(--muted);font-size:13px;line-height:2">اگر در ورود، لانچر یا خرید رنک مشکل داری، از چت روبه‌رو استفاده کن. نام کاربری ماینکرفتت را بنویس.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-green" onclick="toggleChat(true)">باز کردن چت</button><a href="https://rubika.ir/ng_land_server" target="_blank" class="btn btn-ghost">گپ روبیکا سرور</a></div></div><div class="chat-preview"><div class="chat-preview-head"><span>پشتیبانی NGLand</span><span style="font-size:12px">آنلاین</span></div><iframe src="https://goftino.com/c/Ni1a83" title="پشتیبانی"></iframe></div></div>
+</div>
+</main>
+<footer><p>حقوق سایت برای NGLand محفوظ است • این هاب مرجع دانلود و معرفی است</p><p>هاب: <a href="https://icatgamer.github.io/HubNGL">HubNGL</a> • سایت اصلی: <a href="https://icatgamer.github.io/NG_Land.github.io">سرور NGLand</a> • موج: <a href="https://icatgamer.github.io/Stream_music">پخش آنلاین</a> • ارتباط: <a href="https://rubika.ir/ng_land_server" target="_blank">rubika.ir/ng_land_server</a></p></footer>
+<button id="fab" onclick="toggleChat()" aria-label="چت"><svg viewBox="0 0 24 24"><path d="M4 3h16v12H8l-4 4z"/></svg></button>
+<div id="chatbox"><div class="chat-preview-head"><span>پشتیبانی آنلاین</span><button onclick="toggleChat(false)" style="background:none;border:0;color:#fff;cursor:pointer;font-size:16px">✕</button></div><iframe src="https://goftino.com/c/Ni1a83"></iframe></div>
+<div class="modal" id="trailerModal"><div class="modal-box"><div class="modal-head"><b>تریلر رسمی NGLand</b><button onclick="closeTrailer()">بستن</button></div><video controls preload="none" id="trailerVideo"><source src="trailer.mp4" type="video/mp4"></video><p style="padding:0 18px 16px;color:#94a3b8;font-size:12px">اگر ویدیو پخش نشد، فایل trailer.mp4 را کنار hub.html بگذار.</p></div></div>
+<script>
+const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');let W,H,pts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+for(let i=0;i<90;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.4,s:Math.random()*.6+.15,o:Math.random()*.7+.2});
+(function anim(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0){p.y=H;p.x=Math.random()*W}ctx.globalAlpha=p.o;ctx.fillStyle=p.x%2?'#34d399':'#a78bfa';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(anim)})();
+function copyIP(){navigator.clipboard.writeText('lan.9craft.ir:31747').then(()=>alert('آی‌پی سرور کپی شد'))}
+async function loadPlayers(){try{const r=await fetch('https://api.mcsrvstat.us/3/lan.9craft.ir:31747');const d=await r.json();document.getElementById('p-online').textContent=d.online?(d.players.online+' / '+d.players.max):'آفلاین'}catch(e){document.getElementById('p-online').textContent='نامشخص'}}
+loadPlayers();setInterval(loadPlayers,30000);
+function toggleChat(force){const el=document.getElementById('chatbox');const open=force!==undefined?force:!el.classList.contains('open');el.classList.toggle('open',open)}
+function openTrailer(){document.getElementById('trailerModal').classList.add('open');const v=document.getElementById('trailerVideo');if(v)v.play().catch(()=>{})}
+function closeTrailer(){document.getElementById('trailerModal').classList.remove('open');const v=document.getElementById('trailerVideo');if(v)v.pause()}
+document.getElementById('trailerModal').addEventListener('click',e=>{if(e.target.id==='trailerModal')closeTrailer()});
+</script>
+</body>
+</html>
